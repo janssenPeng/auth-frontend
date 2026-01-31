@@ -1,0 +1,61 @@
+<div class="page">
+  <div class="card">
+
+    <!-- Block 2: Header -->
+    <div class="header-block">
+      <div class="avatar">⚡</div>
+      <h1 class="title">Create an account</h1>
+      <p class="subtitle">Please enter your details to create an account.</p>
+    </div>
+
+    <!-- Block 3: Form -->
+    <form class="form-block" [formGroup]="form" (ngSubmit)="submit()">
+
+      <app-input
+        type="email"
+        placeholder="Enter your email"
+        formControlName="email">
+      </app-input>
+
+      <app-input
+        type="password"
+        placeholder="Enter your password"
+        formControlName="password">
+      </app-input>
+
+      <button class="primary-btn" type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Creating...' : 'Create Account' }}
+      </button>
+
+      @if (error) {
+        <div class="error">{{ error }}</div>
+      }
+    </form>
+
+    <!-- Block 4: Divider -->
+    <div class="divider-block">
+      <span class="divider-text">OR</span>
+    </div>
+
+    <!-- Block 5: Social -->
+    <div class="social-block">
+      <button class="social-btn" type="button">
+        <span class="social-icon">G</span>
+        Continue with Google
+      </button>
+
+      <button class="social-btn" type="button">
+        <span class="social-icon"></span>
+        Continue with Apple
+      </button>
+    </div>
+
+    <!-- Block 6: Footer -->
+    <div class="footer-block">
+      <span>Already have an account?</span>
+      <a class="link" routerLink="/login">Sign in</a>
+
+    </div>
+
+  </div>
+</div>
