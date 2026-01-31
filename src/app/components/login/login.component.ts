@@ -34,7 +34,7 @@ export class LoginComponent {
       next: (res) => {
         localStorage.setItem('access_token', res.accessToken);
         this.loading = false;
-        this.router.navigateByUrl('/dashboard'); // 下一步我们做 dashboard
+        this.router.navigateByUrl('/dashboard'); // dashboard next(placeholder,1 message)
       },
       error: (err) => {
         this.loading = false;

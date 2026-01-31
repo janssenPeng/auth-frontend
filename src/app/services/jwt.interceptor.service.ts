@@ -6,7 +6,6 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const token = auth.getToken();
 
-  // 不要给 auth 接口乱加 token（可选但推荐）
   const isAuthEndpoint = req.url.includes('/api/auth/');
 
   if (token && !isAuthEndpoint) {

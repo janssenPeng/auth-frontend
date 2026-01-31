@@ -13,7 +13,7 @@ import { InputComponent } from '../input/input.component';
 
 @Component({
   selector: 'app-create-account',
-  standalone: true,              // 👈 必须有
+  standalone: true,          
   templateUrl: './create-account.component.html',
   styleUrl: './create-account.component.scss',
   imports: [InputComponent, ReactiveFormsModule, RouterLink]

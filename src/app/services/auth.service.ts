@@ -37,7 +37,7 @@ export class AuthService {
       .post<LoginResponse>(`${this.baseUrl}/login`, payload)
       .pipe(
         tap((res) => {
-          // 只存 accessToken，简单清晰
+          // 只存 accessToken就行
           localStorage.setItem(this.tokenKey, res.accessToken);
         })
       );
